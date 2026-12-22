@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\C}{\mathbb{C}}\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\cf}[1]{[x^{#1}]\,}
+\newcommand{\qdq}{q\tfrac{d}{dq}}
+\newcommand{\prog}[1]{\texttt{#1}}
+\title{A proof that the list of extremal $N=(2,2)$ elliptic genera is complete}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, 22 December 2026}
+\emergencystretch=4em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An extremal $N=(2,2)$ elliptic genus of central charge $c=6m$ is a weak Jacobi form of weight $0$ and index $m$ whose polar part is that of
+the $N=2$ superconformal vacuum character. Gaberdiel, Gukov, Keller, Moore and Ooguri showed in 2008 that only finitely many $m$ are possible,
+found such forms for $m=1,2,3,4,5,7,8,11,13$, and gave strong evidence that there are no others. We prove that this list is
+complete. For even $m$ their estimates had no explicit constants. We give a partition argument that settles all $m\equiv2$ mod $4$ and
+a circle-method bound with explicit constants for $m\equiv0$ mod $4$; for odd $m$ we restate their argument as a count of lattice points. The remaining finite ranges are
+computer calculations in exact integers, each done by two programs. We also determine the $m$ for which a weaker condition, on fewer coefficients, can be satisfied:
+the nine values and $12$, $19$, $31$, $41$. The theorem is about elliptic genera. It does not decide whether extremal theories exist.
+\end{abstract}
+
+\section{Introduction}
+\paragraph{Extremal theories.} A two-dimensional conformal field theory with $N=(2,2)$ supersymmetry, central charge $c=6m$ and integral $U(1)$ charges has an elliptic
+genus, a signed count of its states that are Ramond ground states on the right-moving side. It is a weak Jacobi form of weight $0$ and index $m$. States with $4mn-\ell^2<0$, where $n$ is the
+left-moving energy and $\ell$ the charge, are called polar. In a gravity dual in three-dimensional anti-de Sitter space they lie below the threshold for black holes. If the dual were
+pure $N=(2,2)$ supergravity, one would expect that all polar states are descendants of the vacuum. Following Witten's definition for theories without supersymmetry, Gaberdiel, Gukov, Keller, Moore and Ooguri~\cite{GGKMO}
+call a theory with this property \emph{extremal}. Its elliptic genus is then a constant multiple of a form $\chi$ whose polar coefficients are known in advance. Modularity leaves
+little room for such a form, and the question is for which $m$ it exists.
+
+\paragraph{Definition.} Let $q=e(\tau)=e^{2\pi i\tau}$, $y=e(z)$, $x=q^{1/2}$. A weak Jacobi form of weight $0$ and index $m\ge1$ is a function
+$\chi(\tau,z)=\sum_{n\ge0,\ell}c(n,\ell)q^ny^\ell$ with the usual two transformation laws~\cite{EZ}. Then $c(n,\ell)$ depends only on
+$D=4mn-\ell^2$ and on $\ell$ mod $2m$, $c(n,-\ell)=c(n,\ell)$, and $c(n,\ell)=0$ if $D<-m^2$. We allow complex coefficients. A pair $(n,\ell)$ is \emph{polar} if $D<0$.
+The form $\chi$ is \emph{extremal}~\cite[(3.12), (3.17), (3.18)]{GGKMO} if for all $1\le\ell\le m$ and $n\ge0$ with $4mn<\ell^2$, $c(n,\ell)$ is the coefficient of $q^ny^\ell$ in
+\begin{equation}\label{vac}
+E_m=(1-q)\,y^m\prod_{n\ge1}\frac{(1-yq^{n+1})(1-y^{-1}q^n)}{(1-q^n)^2}.
+\end{equation}
+In~\cite{GGKMO} the polar part is first given by the sum of all images of the vacuum character under spectral flow by $\theta\in\Z+\frac12$; by their (3.13) only $\theta=\frac12$ contributes in the region
+$1\le\ell\le m$, and this image is $E_m$ up to the sign $(-1)^m$. (A short proof for all $\theta$ is in Remark~\ref{flow}.)
+
+\begin{theorem}\label{main} An extremal weak Jacobi form of weight $0$ and index $m$ exists if and only if
+$m\in\{1,2,3,4,5,7,8,11,13\}$. It is then unique, and its Fourier coefficients are integers.\end{theorem}
+
+For most $m$ the exclusion uses only part of the polar coefficients. For $1\le\ell\le m$ call $(n,\ell)$
+\emph{light} if $n=0$, or $4mn-\ell^2<-(m-\ell)^2$, or both $4mn-\ell^2=-(m-\ell)^2$ and $\ell\ne m$. All light pairs are polar. A light pair is
+a Ramond ground state or becomes, after half a unit of spectral flow, a state of the NS sector of weight $h<c/24$, or of weight $h=c/24$ with non-zero charge.
+
+\begin{theorem}\label{weak} A weak Jacobi form of weight $0$ and index $m$ whose coefficients at all light pairs agree with those of $E_m$ exists if
+and only if $m\in\{1,2,3,4,5,7,8,11,12,13,19,31,41\}$.\end{theorem}
+
+\paragraph{What was known.} All of the following is in~\cite{GGKMO}. The scalar conditions of Proposition~\ref{rules} below, in another form, are derived there and used to prove that at most finitely many $m$ are possible.
+For $m\le36$ the linear system for the polar part was solved; this gives the nine forms and excludes the other $m\le36$. Integrality is proved there for $m=2,3$ and stated as checked for $m=5,7,8,11,13$. The case of
+odd $m$ is essentially complete: there is an explicit area bound, which is effective from about $m=2000$, the first $2000$ terms were checked, and the three further values that pass the scalar condition, $m=19,31,41$, were
+excluded by an explicit computation. The scalar conditions were checked for all $m\le400$. For even $m$ the estimates are asymptotic, without constants, and their range of validity was read off from plots. The authors
+write: ``Although we do not have a rigorous proof, we strongly believe this list to be complete.''
+
+Later papers quote the list as a fact, with reference to~\cite{GGKMO}: Ferrari and Harrison~\cite[Section 1]{FH} and Benjamin, Kachru, Ono and Rolen~\cite[Section 4]{BKOR}. Other papers state the non-existence
+for sufficiently large $m$, for example~\cite{BDFK,BDFMP}. The extremal Jacobi forms of umbral moonshine~\cite{CDH} are defined by a different condition, on $N=4$ characters, and are classified there.
+
+\paragraph{What is new.} We treat even $m$ with explicit constants. This is the step that was missing, and with it we obtain the first complete written proof of the list that we have found. For $m\equiv2$ mod $4$ the
+argument counts partitions, holds for every $m$ and needs no computer. For $m\equiv0$ mod $4$ the bound starts at $m=2000$. Among these $m$, the value $m=12$ also passes the scalar condition and must be excluded by the linear system.
+Theorem~\ref{weak} is a by-product.
+
+\paragraph{What the theorem does not say.} It is a statement about elliptic genera. For the nine values it gives a candidate elliptic genus, not a theory; for $m=2$ and $m=4$ chiral theories that realise it are known, see~\cite{BDFK}. For the other $m$ it excludes extremal
+theories only if their elliptic genus is not zero: if the constant in front of $\chi$ vanishes, there is no constraint. (This possibility is discussed for $N=4$ in~\cite[Section 9]{GGKMO}.) It also does not exclude theories whose
+polar states differ slightly from those of the vacuum, and these may be the right duals of pure supergravity~\cite{GGKMO,BDFMP}.
+
+\section{Two sum rules}
+Put
+\begin{equation}\label{V}\begin{aligned}
+V=\sum_{n\ge0}V_nx^n&=\frac{1-x}{1+x}\,q^{1/8}\frac{\vartheta_3}{\eta^3}=\frac1{1-x^2}\prod_{\substack{j\ge3\\ j\ \mathrm{odd}}}(1+x^j)^2
+\prod_{\substack{j\ge4\\ j\ \mathrm{even}}}(1-x^j)^{-2}\\&=1+x^2+2x^3+3x^4+4x^5+6x^6+10x^7+\cdots .\end{aligned}
+\end{equation}
+So $V_n$ counts the following \emph{objects} of size $n$: multisets of parts $\ge2$, where the part $2$ has one colour, every part $\ge3$ has two colours, and an odd part of
+a given colour is used at most once. There is no part $1$. Let
+\[\chi^{\NS}(\tau,z)=e\big(\tfrac{m\tau}4+m(z+\tfrac12)\big)\,\chi\big(\tau,z+\tfrac{\tau+1}2\big)
+=\sum_{n,\ell}(-1)^{s}c(n,\ell)\,q^{r}y^{s},\]
+where $s=m+\ell$ and $r=n+\frac m4+\frac\ell2$. Then $4mr=D+s^2$.
+
+\begin{lemma}\label{light} If $\chi$ agrees with $E_m$ at the light pairs, then all terms of $\chi^{\NS}$ with $r<0$, and all those with $r=0$ and $s\neq0$,
+agree with those of
+\begin{equation}\label{NSvac}q^{-m/4}(1-q)\prod_{n\ge1}\frac{(1+yq^{n+1/2})(1+y^{-1}q^{n+1/2})}{(1-q^n)^2}.\end{equation}
+A term with $r=s=0$ occurs only if $4\mid m$. Moreover $c(0,\pm m)=1$, $c(0,0)=12m-2$, and all other $c(0,\ell)$ are $0$.\end{lemma}
+\begin{proof} If $r<0$, then $-m^2\le D<-s^2$, so $|s|<m$. If $r=0$ and $s\ne0$, then $D=-s^2$, so $|s|\le m$. The map $\ell\mapsto-2m-\ell$ is
+$s\mapsto-s$ and preserves $c$, and (\ref{NSvac}) is symmetric under $y\leftrightarrow1/y$; so we may take $s\ge0$. For $s<m$ we have $-m\le\ell<0$ and
+$c(n,\ell)=c(n,m-s)$, where $(n,m-s)$ is light. The substitution $y\to-q^{-1/2}y^{-1}$ in $q^{-m/4}y^{-m}E_m$ gives (\ref{NSvac}) and sends
+$q^ny^{-s}$ to $(-1)^sq^{n+s/2}y^s$, which proves the claim for these $s$. For $s=m$ and $r=0$ we would need $n=-m/4<0$ on the left side. In (\ref{NSvac}) a term with $y^s$ has
+$q$-exponent at least $-\tfrac m4+\tfrac{s^2}2+s$, which is positive for $s\ge m$. So both sides vanish there.
+If $r=s=0$, then $\ell=-m$ and $n=m/4$. The last claim is the definition at $n=0$ together with the identity
+$m\sum_\ell c(0,\ell)=6\sum_\ell\ell^2c(0,\ell)$ of Gritsenko~\cite{Gr}, \cite[(5.20)]{GGKMO}.\end{proof}
+
+Let $\Gamma_\theta=\langle T^2,S\rangle$. We have
+\begin{gather*}\chi^{\NS}(-1/\tau,z/\tau)=(-1)^me(mz^2/\tau)\chi^{\NS}(\tau,z),\qquad
+\chi^{\NS}(\tau+2,z)=(-1)^m\chi^{\NS}(\tau,z),\\ \chi^{\NS}(1-\tfrac1\tau,\tfrac z\tau)=e^{-i\pi m/2}e(mz^2/\tau)\chi(\tau,z+\tfrac12).\end{gather*}
+We use the residue theorem in this form:
+if $f$ is weakly holomorphic of weight $2$ on $\Gamma_\theta$, $f=\sum a_kx^k$ and $\tau^{-2}f(1-1/\tau)=\sum b_kq^k$, then
+\begin{equation}\label{res}2a_0+b_0=0.\end{equation}
+The cusps $\infty$ and $1$ have widths $2$ and $1$. The sign is fixed by $f=\vartheta_4^4-\vartheta_2^4$, where $a_0=1$ and $b_0=-2$.
+
+\begin{prop}\label{rules} Under the hypothesis of Lemma~\ref{light}, with $N=m/2$ for even $m$:
+\begin{itemize}
+\item[(a)] if $m$ is odd, then
+\[S(m):=\#\{(a,b)\in L: a^2+b^2<2m-1\}+\tfrac12\#\{(a,b)\in L:a^2+b^2=2m-1\}=\frac{3m-1}2,\]
+where $L=\{(a,b)\in\Z^2: a\ \mathrm{odd},\ b\ \mathrm{even}\}$;
+\item[(b)] if $m\equiv2$ mod $4$, then $W_N:=\cf{N}V(\vartheta_4^4-\vartheta_2^4)=-12m$;
+\item[(c)] if $m\equiv0$ mod $4$, then $2m^2+R_1(N)+(4m-2)R_2(N)=0$, where
+$R_1(N)=\cf{N}V\frac{2x}{(1+x)^2}$ and $R_2(N)=\cf{N}V\cdot\qdq\log\vartheta_3$.
+\end{itemize}\end{prop}
+\begin{proof} (b) Apply (\ref{res}) to $\chi^{\NS}(\tau,0)(\vartheta_4^4-\vartheta_2^4)$. By Lemma~\ref{light}, $\chi^{\NS}(\tau,0)=x^{-N}V+O(x)$, and the constant at the cusp $1$ is
+\[b_0=-2e^{-i\pi m/2}\sum_\ell(-1)^\ell c(0,\ell)=-2e^{-i\pi m/2}\,12m.\]
+
+(a) Apply (\ref{res}) to $\chi^{\NS}(\tau,0)\vartheta_2^2\vartheta_4^2$. Under $\tau\mapsto1-1/\tau$, $\vartheta_2^2\vartheta_4^2$ becomes $-i\tau^2\vartheta_3^2\vartheta_4^2$. Moreover
+$\sum_\ell(-1)^\ell c(0,\ell)=12m-4$, so $a_0=(-1)^{(m-1)/2}(6m-2)$. By $\vartheta_2\vartheta_3\vartheta_4=2\eta^3$ we have
+$\frac{\vartheta_3}{\eta^3}\vartheta_2^2\vartheta_4^2=2\vartheta_2\vartheta_4$, hence with $M=\frac{m-1}2$
+\[a_0=4\cf{M}\frac{1-x}{1+x}\sum_{k\ge0}x^{k(k+1)}\sum_{n\in\Z}(-1)^nx^{n^2}
+=4(-1)^M\cf{M}\frac{1+x}{1-x}\sum_{k\ge0}x^{k(k+1)}\sum_{n\in\Z}x^{n^2}\]
+(replace $x$ by $-x$). The last coefficient counts the pairs $(k,n)$, $k\ge0$, with weight $2$ if $k(k+1)+n^2<M$ and weight $1$ if $k(k+1)+n^2=M$. Put $a=\pm(2k+1)$, $b=2n$; then
+$k(k+1)+n^2\le M$ means $a^2+b^2\le4M+1=2m-1$.
+
+(c) Now $\chi^{\NS}(\tau,0)=x^{-N}V+d+O(x)$ with an unknown $d$ from $r=s=0$. As in (b), $W_N+d=12m$. The function
+$F=\big((y\partial_y)^2-\tfrac m6E_2\big)\chi^{\NS}\big|_{z=0}$ has weight $2$ on $\Gamma_\theta$, and its constant at the cusp $1$ is a multiple of
+$\sum_\ell(-1)^\ell\ell^2c(0,\ell)-\frac m6\sum_\ell(-1)^\ell c(0,\ell)=2m^2-2m^2=0$. So the $x^0$ coefficient of $F$ is $0$. The product (\ref{NSvac})
+is, up to a factor without $y$, equal to $\vartheta_3(\tau,z)/((1+yx)(1+y^{-1}x))$. The logarithm of this has first derivative $0$ and second derivative
+$2\qdq\log\vartheta_3-\frac{2x}{(1+x)^2}$ under $y\partial_y$ at $y=1$, and $d$ does not depend on $y$. With $E_2=24\,\qdq\log\vartheta_3+\vartheta_4^4-\vartheta_2^4$ we get
+\[0=2R_2-R_1-\tfrac m6\big(24R_2+W_N+d\big)=-2m^2-R_1-(4m-2)R_2.\qedhere\]\end{proof}
+These are the conditions (5.19) and (5.44) of~\cite{GGKMO}. As a test of the signs, a program checked (\ref{res}) for all three choices of $f$ on every element of a basis of the weak Jacobi forms of weight $0$ and index $m\le12$, without any
+assumption on the polar part (101 forms).
+
+\begin{remark}\label{flow} The image of the vacuum under spectral flow by $l+\frac12$ is, up to sign,
+$q^{l(l+1)m}y^{(2l+1)m}(1-q)\prod_{n\ge1}(1-yq^{n+l+1})(1-y^{-1}q^{n-l})(1-q^n)^{-2}$. The images for $l$ and $-1-l$ are exchanged by $y\leftrightarrow1/y$, so let $l\ge0$ and consider terms $q^ny^\ell$ with
+$|\ell|\le m$. They need $K\ge(2l+1)m-\ell$ of the factors with $y^{-1}$, and the $q$-exponents of these add up to at least $K(K+1-2l)/2$. If $l\ge1$, then $K\ge2lm$ and $n>l(l+1)m\ge2m$. If $l=0$ and $\ell<0$, then $K\ge m+1$ and
+$n\ge(m+1)(m+2)/2$. In both cases $4mn>m^2\ge\ell^2$, so the term is not polar. Only $l=0$, $\ell>0$ remains, which is (\ref{vac}).\end{remark}
+
+\section{Odd $m$}
+\begin{prop}\label{odd} Condition (a) holds exactly for $m\in\{1,3,5,7,11,13,19,31,41\}$. For odd $m\ge43$, $S(m)>\frac{3m-1}2$.\end{prop}
+\begin{proof} Let $R^2=2m-1$. A point $z$ with $|z|<R-\sqrt2$ lies in a closed square of side $2$ centred at a point $p\in L$, and then $|p|<R$. So
+$S(m)\ge\frac\pi4(R-\sqrt2)^2$, while $\frac{3m-1}2=\frac{3R^2+1}4$. The function $\pi(R-\sqrt2)^2-3R^2-1$ increases for $R>\sqrt2\pi/(\pi-3)=31.4\ldots$ and is
+larger than $9$ at $R^2=4001$. This settles $m\ge2001$. The values $m<2001$ are a computer calculation in exact integers by two programs, which were run up to $m=2400$.\end{proof}
+The two sides grow like $\frac\pi2m$ and $\frac32m$, so the exclusion for large $m$ is the inequality $\pi>3$. The covering by squares is the argument of~\cite[Appendix A.1]{GGKMO}.
+
+\section{$m\equiv2$ mod $4$}
+\begin{lemma}\label{mono} $V_n\ge V_{n-1}$ for $n\ge2$.\end{lemma}
+\begin{proof} Write $(1-x)V=FG$ with $G=\prod_{j\ge7\,\mathrm{odd}}(1+x^j)^2\prod_{j\ge8\,\mathrm{even}}(1-x^j)^{-2}$ and $F$ the product of the remaining factors. Since $\frac{1+x^3}{1+x}=1-x+x^2$,
+\[\frac{(1-x)(1+x^3)^2}{(1-x^2)(1-x^4)}=\frac{(1-x+x^2)(1+x^3)}{1-x^4}=1-x+\frac{x^2+x^3}{1-x^4}.\]
+Multiplication by $(1+x^5)^2$ gives the coefficients
+\[1,-1,1,1,0,2,-1,3,2,0,2,2,3,1,1,3,3,1,1,3,3,\ldots,\]
+which are non-negative from degree $7$ on. Division by $1-x^4$ gives
+$\sum e_ix^i$ with \[(e_0,e_1,\ldots,e_{17})=(1,-1,1,1,1,1,0,4,3,1,2,6,6,2,3,9,9,3)\] and $e_{i+4}\ge e_i$ for $i\ge3$, so $e_i\ge3$ for $i\ge14$.
+Then $F=\sum e_ix^i/(1-x^6)^2=1-x+\sum_{i\ge2}f_ix^i$ with $f_i=\sum_j(j+1)e_{i-6j}$ for $i\ge2$. Only $e_1$ is negative, and for $i=6j+1$ its
+term $-(j+1)$ is outweighed by the term $j\,e_7=4j$. Here $f_2,\ldots,f_{13}=1,1,1,1,2,2,5,3,4,8,9,7$, and $f_i\ge2$ for $i\ge14$. So $f_i\ge0$ for $i\ge2$ and $f_i\ge2$ for $i\ge8$. An object counted by $G$ of size $k\ge1$ has a part
+$p\ge7$ in one of two colours, and removing it gives $G_k\le\sum_{p\ge7}2G_{k-p}$. Therefore, for $n\ge2$,
+\[(FG)_n=G_n-G_{n-1}+\sum_{i\ge2}f_iG_{n-i}\ge G_n+\sum_{i\ge8}(f_i-2)G_{n-i}\ge0.\qedhere\]\end{proof}
+
+\begin{prop}\label{two} For odd $N\ge1$, $-W_N\ge35V_N+24$. Hence (b) holds for $m=2$ and fails for all other $m\equiv2$ mod $4$.\end{prop}
+\begin{proof} From $\vartheta_3=\prod_{n\ge1}(1-x^{2n})(1+x^{2n-1})^2$ and $E_2=1-24\sum_{n\ge1}\frac{nq^n}{1-q^n}$,
+\[\vartheta_4^4-\vartheta_2^4=E_2-24\,\qdq\log\vartheta_3=1-24\sum_{j\ \mathrm{odd}}\frac{jx^j}{1+x^j}.\]
+So $-W_N=-V_N+24\sum_{j\,\mathrm{odd}}j\,\cf N\frac{x^jV}{1+x^j}$. For odd $j\ge3$, $\frac{x^jV}{1+x^j}$ counts the objects that contain the part $j$ in the first colour. Hence
+$\sum_{j\ge3}j\cf N\frac{x^jV}{1+x^j}$ is the sum, over all objects of size $N$, of the total of their odd parts in the first colour. Exchanging the colours shows that it is half the
+total of all odd parts. As $N$ is odd and $1$ is not a part, every object has an odd part $\ge3$, so this sum is at least $\frac32V_N$. For $j=1$ the term is
+$V_{N-1}-V_{N-2}+\cdots+(V_2-V_1)+V_0\ge1$ by Lemma~\ref{mono}. This proves the inequality.
+
+Condition (b) says $-W_N=24N$. For $N=1$, $V_1=0$ and $-W_1=24$. For $N=3,5,7$ we have $V_N=2,4,10$ and $35V_N+24>24N$. For odd $N\ge9$, $V_N$ is at least the number of objects made of one part $3$ and parts $2$ and $4$. This number is $(h+1)(h+2)$ with $h=\lfloor\frac{N-3}4\rfloor$,
+and so
+\[35V_N\ge\tfrac{35}{16}(N-1)(N+3)>24(N-1).\] Hence $-W_N>24N$ for all odd $N\ge3$.\end{proof}
+
+\section{$m\equiv0$ mod $4$}
+Now $N=m/2$ is even.
+\begin{lemma}\label{Rone} $R_1(N)\ge-12$ for all even $N\ge2$.\end{lemma}
+\begin{proof} Let $V/(1+x)=\sum A_kx^k$ and $V/(1+x)^2=\sum B_kx^k$. Then $R_1(N)=2B_{N-1}$ and $B_k=(A_k-A_{k-1})+(A_{k-2}-A_{k-3})+\cdots$. We claim that $A_k\ge A_{k-1}$ for $k\ge6$. Then for odd $k\ge5$,
+$B_k\ge B_5=-6$, and $B_1=-2$, $B_3=-4$. For the claim write $\frac{1-x}{1+x}V=FG$, where $G$ contains the parts $\ge10$ and
+\[F=\frac{(1-x)^2}{(1-x^2)^2}\prod_{j=3,5,7,9}(1+x^j)^2\prod_{j=4,6,8}(1-x^j)^{-2}=\sum_i f_ix^i.\]
+Then $f_1=f_3=f_5=-2$, and
+\begin{equation}\label{fi}f_i\ge4\,\#\{t\in\{1,3,5\}:i\ge t+10\}\qquad\text{for all }i\notin\{1,3,5\}.\end{equation}
+As in Lemma~\ref{mono}, (\ref{fi}) gives $(FG)_n\ge0$ for $n\ge6$. The numbers $f_i$, $i\ge11$, form a quasi-polynomial of period $24$ and degree at most $7$, so (\ref{fi}) is a finite statement. It
+is a computer calculation in exact integers by two programs: one uses Newton differences, the other the expansion of each of the $24$ polynomials at a shifted origin.\end{proof}
+
+\begin{prop}\label{Rtwo} Let $\kappa=N-\frac14$, $w=\frac\pi2\sqrt\kappa$ and $\sigma=\frac{\pi^2}{4w}=\frac\pi{2\sqrt\kappa}$. For $N\ge1000$,
+\[R_2(N)\ge0.69\,\frac{\sigma^2}{16\pi^2}\sqrt{\frac\pi w}\,e^{2w}>0.\]\end{prop}
+\begin{proof} We have $V\,\qdq\log\vartheta_3=\frac{1-x}{1+x}P(x^2)T(x)$ with $P(q)=\prod_{n\ge1}(1-q^n)^{-3}$ and $T(x)=\sum_{n\ge1}n^2x^{n^2}$. With $x=e^{-s}$, $s=\sigma+i\varphi$,
+\[R_2(N)=\frac1{2\pi}\int_{-\pi}^{\pi}\Phi(s)e^{Ns}d\varphi,\qquad \Phi(s)=\tanh(s/2)\,P(e^{-2s})\,T(e^{-s}).\]
+For $N\ge1000$ we have $w\ge49.66$ and $\sigma\le0.0497$. Put $\rho=\mathrm{Re}(1/s)$. The transformation laws of $\eta$ and $\vartheta_3$ give
+\begin{align}P(e^{-2s})&=(s/\pi)^{3/2}e^{-s/4+\pi^2/(4s)}P(e^{-2\pi^2/s}),\label{P}\\
+T(e^{-s})&=\tfrac{\sqrt\pi}4s^{-3/2}\Big[1+\sum_{k\ge1}\Big(2-\frac{4\pi^2k^2}s\Big)e^{-\pi^2k^2/s}\Big].\label{T}\end{align}
+
+\emph{(I) $|\varphi|\le3\sigma$.} Write $s=\sigma(1+iu)$, $|u|\le3$. By (\ref{P}) and (\ref{T}), $\Phi e^{Ns}=\frac1{4\pi}\tanh(\frac s2)e^{\kappa s+\pi^2/(4s)}(1+\varepsilon)$ with
+$|\varepsilon|\le P(t^2)\big(1+\sum_{k\ge1}(2+4\pi^2k^2/\sigma)t^{k^2}\big)-1$ and $t=e^{-\pi^2\rho}\le e^{-0.4w}$. Since $\kappa\sigma=\frac{\pi^2}{4\sigma}=w$,
+$\kappa s+\frac{\pi^2}{4s}=2w-\frac{wu^2}{1+u^2}+i\theta$ with $\theta=\frac{wu^3}{1+u^2}$. Also $\tanh(\frac s2)=\frac s2(1+\delta)$ with $|\delta|\le|s|^2/11$. So this part equals $M_0J$, where
+$M_0=\frac{\sigma^2}{16\pi^2}e^{2w}$ and
+\[J=\int_{-3}^3(1+iu)(1+\delta)(1+\varepsilon)e^{-wu^2/(1+u^2)+i\theta}du.\]
+For $|u|\le1$,
+$\mathrm{Re}[(1+iu)e^{i\theta}]\ge1-\frac{\theta^2}2-|u\theta|\ge1-\frac{w^2u^6}2-wu^4$ and $e^{-wu^2}\le e^{-wu^2/(1+u^2)}\le e^{-wu^2/2}$. Hence
+\begin{align*}\mathrm{Re}\,J\ge{}&\sqrt{\tfrac\pi w}-\tfrac{e^{-w}}w-\sqrt{\tfrac{2\pi}w}\cdot\tfrac{21}{2w}-4\sqrt{10}\,e^{-w/2}\\
+&-\tfrac{\sigma^2}{11}\Big(2^{3/2}\sqrt{\tfrac{2\pi}w}+4\cdot10^{3/2}e^{-w/2}\Big)-6\sqrt{10}\big(1+\tfrac{10\sigma^2}{11}\big)\max|\varepsilon|.\end{align*}
+
+\emph{(II) $3\sigma\le|\varphi|\le\pi-3\sigma$.} Here $|\tanh\frac s2|\le\coth\frac\sigma2\le2.01/\sigma$, and $|T(e^{-s})|\le T(e^{-\sigma})\le\frac{\sqrt\pi}4\sigma^{-3/2}$ by (\ref{T}). With $r=e^{-2\sigma}$ we have
+$|P(e^{-2s})|\le P(r)e^{-S}$, where $S=3\big(\frac r{1-r}-\frac r{|1-e^{-2s}|}\big)$, and
+\[\frac{|1-e^{-2s}|^2}{(1-r)^2}=1+\frac{\sin^2\varphi}{\sinh^2\sigma}\ge1+2.98^2,\qquad \frac r{1-r}\ge\frac1{2\sigma}-\frac12 .\]
+By (\ref{P}) at $s=\sigma$,
+the contribution of (II) is at most $\frac{2.01}{4\pi\sigma}P(e^{-2\pi^2/\sigma})\,e^{2w-S}$ with $S\ge0.4145\,w-1.03$.
+
+\emph{(III) $|\varphi\mp\pi|\le3\sigma$.} Put $s'=s\mp i\pi$. Then $P(e^{-2s})=P(e^{-2s'})$ and
+\[T(e^{-s})=\sum_{n\ge1}(-1)^nn^2e^{-n^2s'}=-\frac12\frac d{ds'}\Big[\sqrt{\frac\pi{s'}}\sum_{k\in\Z}e^{-\pi^2(k+1/2)^2/s'}\Big].\]
+The factor $e^{-\pi^2/(4s')}$ cancels the growth of $P$, and
+$|P(e^{-2s})T(e^{-s})|\le\frac{1.01}\pi\big(\frac12+\frac{\pi^2}{4\sigma}\big)\le0.81/\sigma$. Since $e^{N\sigma}=e^{w+\sigma/4}$, the contribution of (III) is at most
+$\frac{6\sigma}{2\pi}\cdot\frac{2.01}\sigma\cdot\frac{0.81}\sigma\,e^{w+\sigma/4}\le1.58\,e^w/\sigma$.
+
+\emph{Sum.} Divide by $M_0\sqrt{\pi/w}$. Each relative error is a decreasing function of $w$ for $w\ge49.66$: it is of the order $w^{-1}$ or $w^{-2}$, or a power $w^a$ with $a\le3.5$ times $e^{-bw}$ with $b\ge0.4$. At $N=1000$ the values, computed in ball arithmetic,
+are at most $0.2990$ (the term with $\frac{21}{2w}$), $9\cdot10^{-4}$ (from $\delta$), $1.5\cdot10^{-4}$ (from $\varepsilon$), $2.7\cdot10^{-3}$ (from (II)) and $10^{-8}$ for all others together. The total is less than $0.31$.\end{proof}
+As a check, the exact value of $R_2(N)$ divided by $M_0\sqrt{\pi/w}$ is $0.98102$ at $N=1000$ and $0.98268$ at $N=1200$.
+
+\begin{prop}\label{zero} Condition (c) holds exactly for $m\in\{4,8,12\}$.\end{prop}
+\begin{proof} We have $R_2(N)=-2,-4,-6,-2$ for $N=2,4,6,8$, and $R_2(N)\ge2$ for even $N$ with $10\le N\le1200$. This is a computer calculation in exact integers by two programs. With Proposition~\ref{Rtwo}, $R_2(N)>0$ for all even $N\ge10$. Then by Lemma~\ref{Rone} the left side of (c) is at least $2m^2-12>0$ for $m\ge20$. For
+$m=4,8,12,16$ the left side is $32-4-28=0$, $128-8-120=0$, $288-12-276=0$ and $512-12-124=376$.\end{proof}
+
+\section{The remaining thirteen values}
+By Propositions \ref{odd}, \ref{two} and \ref{zero}, a form as in Theorem~\ref{weak} can exist only for the thirteen values of $m$ listed there. The space of weak Jacobi forms of weight $0$ and index $m$ has the basis
+$\varphi_{-2,1}^a\varphi_{0,1}^{m-a}E_4^bE_6^c$ with $4b+6c=2a$~\cite{EZ}. Its elements have integral coefficients. The conditions are linear equations over $\Q$, so solvability over $\C$ and over $\Q$ is the same.
+Let $A$ be the matrix of the coefficients of the basis at the polar pairs with $1\le\ell\le m$, and $A'$ the submatrix for the light pairs. The ranks over $\Z$ were computed in exact integers by two programs, which construct $\varphi_{-2,1}$ and $\varphi_{0,1}$ in different ways:
+\begin{center}\begin{tabular}{r|rrrr|rrr}
+$m$&dimension&polar pairs&rank $A$&with $E_m$&light pairs&rank $A'$&with $E_m$\\\hline
+12&19&21&19&20&20&19&19\\
+19&40&43&40&41&39&38&38\\
+31&96&101&96&97&87&86&86\\
+41&161&168&161&162&141&140&140\end{tabular}\end{center}
+Here ``with $E_m$'' is the rank after the coefficients of $E_m$ are added as a further row. So there is no extremal form for $m=12,19,31,41$, but there is a form that agrees with $E_m$ at the light pairs.
+For the nine values of Theorem~\ref{main} the ranks with and without $E_m$ agree for both systems, so an extremal form exists. The rank of $A$ is the dimension of the space, so a form is determined by its polar coefficients and the
+extremal form is unique. The same programs find no extremal form for all other $m\le41$, in agreement with~\cite{GGKMO} for $m\le36$.
+
+\emph{Integrality.} The forms $\varphi_{-2,1}$, $\varphi_{0,1}$, $\varphi_{0,2}=\frac1{24}(\varphi_{0,1}^2-E_4\varphi_{-2,1}^2)$, $\varphi_{0,3}=(\vartheta_1(2z)/\vartheta_1(z))^2$, $\varphi_{0,4}=\vartheta_1(3z)/\vartheta_1(z)$, $E_4$, $E_6$ and $\Delta$ have integral coefficients~\cite{Gr}. (For $\varphi_{0,2}$:
+$\varphi_{0,1}=\varphi_{-2,1}+12\psi$ with $\psi$ integral and $E_4\equiv1$ mod $24$, so $\varphi_{0,1}^2-E_4\varphi_{-2,1}^2\equiv12\psi(2\varphi_{-2,1}+12\psi)\equiv0$ mod $24$.) For each of the nine $m$, the vector of the polar coefficients of $E_m$ lies in the lattice spanned over $\Z$ by the polar vectors of products of these forms
+of weight $0$ and index $m$. This is a computer calculation in exact integers by two programs. As a form is determined by its polar coefficients, the extremal form is an integral combination of integral forms. This completes the proof of Theorems \ref{main} and \ref{weak}.\qed
+
+\begin{remark} For a $(2,2)$ theory with $c=6m$ and integral charges whose elliptic genus is a non-zero multiple of a form $\chi$ with $c(0,m)=1$, Theorem~\ref{weak} says the following. If $m$ is not one of the thirteen values, the elliptic genus cannot have both the minimal Ramond ground states and only
+vacuum descendants in the NS sector below $h=c/24$ and, for non-zero charge, at $h=c/24$. In~\cite[Section 7]{GGKMO} elliptic genera are constructed whose NS sector agrees with the vacuum character for all $h\le c/24$. By Theorem~\ref{weak} their Ramond ground states are not the minimal ones, unless $m$ is one of the thirteen values.\end{remark}
+
+\section{Computer calculations}
+The programs are in the folder \prog{programs} of \texttt{https://github.com/arhancanli/quantavane-extremal-n22}, with a file \prog{README.txt} that states what each one proves, its running time and its last line of output. All run in less than a minute on one processor. They use Python integers and exact integer matrices (python-flint);
+only \prog{constants.py} uses real numbers, in ball arithmetic.
+\begin{center}\small\begin{tabular}{ll}
+statement&programs\\\hline
+scalar conditions (a), (b), (c) for $m\le2400$&\prog{scalar\_a.py}, \prog{scalar\_b.py}\\
+sum rules on a basis, $m\le12$&\prog{linear\_b.py}\\
+ranks of the linear systems, $m\le41$&\prog{linear\_a.py}, \prog{linear\_b.py}\\
+integrality for the nine $m$&\prog{integral\_a.py}, \prog{integral\_b.py}\\
+inequality (\ref{fi}); also Lemma~\ref{mono}&\prog{positivity\_a.py}, \prog{positivity\_b.py}\\
+constants of Proposition~\ref{Rtwo}&\prog{constants.py}
+\end{tabular}\end{center}
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{9}\itemsep2pt
+\bibitem{BDFK} N.~Benjamin, E.~Dyer, A.~L.~Fitzpatrick, S.~Kachru, An extremal $N=2$ superconformal field theory, arXiv:1507.00004.
+\bibitem{BDFMP} N.~Benjamin, E.~Dyer, A.~L.~Fitzpatrick, A.~Maloney, E.~Perlmutter, Small black holes and near-extremal CFTs, arXiv:1603.08524.
+\bibitem{BKOR} N.~Benjamin, S.~Kachru, K.~Ono, L.~Rolen, Black holes and class groups, arXiv:1807.00797.
+\bibitem{CDH} M.~C.~N.~Cheng, J.~F.~R.~Duncan, J.~A.~Harvey, Umbral moonshine, arXiv:1204.2779.
+\bibitem{EZ} M.~Eichler, D.~Zagier, The theory of Jacobi forms, Progress in Mathematics 55, Birkh\"auser, 1985.
+\bibitem{FH} F.~Ferrari, S.~M.~Harrison, Properties of extremal CFTs with small central charge, arXiv:1710.10563.
+\bibitem{GGKMO} M.~R.~Gaberdiel, S.~Gukov, C.~A.~Keller, G.~W.~Moore, H.~Ooguri, Extremal $N=(2,2)$ 2D conformal field theories and constraints of modularity, Commun.\ Number Theory Phys.\ 2 (2008) 743--801, arXiv:0805.4216.
+\bibitem{Gr} V.~Gritsenko, Elliptic genus of Calabi--Yau manifolds and Jacobi and Siegel modular forms, St.\ Petersburg Math.\ J.\ 11 (2000) 781--804, arXiv:math/9906190.
+\end{thebibliography}
+\end{document}
