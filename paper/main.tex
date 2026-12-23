@@ -12,7 +12,7 @@
 \newcommand{\prog}[1]{\texttt{#1}}
 \title{A proof that the list of extremal $N=(2,2)$ elliptic genera is complete}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, 22 December 2026}
+\date{Preprint, version 1.1, 24 December 2026 (version 1.0: 22 December 2026)}
 \emergencystretch=4em
 \begin{document}
 \maketitle
@@ -20,9 +20,9 @@
 \begin{abstract}
 An extremal $N=(2,2)$ elliptic genus of central charge $c=6m$ is a weak Jacobi form of weight $0$ and index $m$ whose polar part is that of
 the $N=2$ superconformal vacuum character. Gaberdiel, Gukov, Keller, Moore and Ooguri showed in 2008 that only finitely many $m$ are possible,
-found such forms for $m=1,2,3,4,5,7,8,11,13$, and gave strong evidence that there are no others. We prove that this list is
-complete. For even $m$ their estimates had no explicit constants. We give a partition argument that settles all $m\equiv2$ mod $4$ and
-a circle-method bound with explicit constants for $m\equiv0$ mod $4$; for odd $m$ we restate their argument as a count of lattice points. The remaining finite ranges are
+found such forms for $m=1,2,3,4,5,7,8,11,13$, and gave strong evidence that there are no others. The list is
+complete. This was stated as proved, with programs, by D.~Bhattacharjee in a public repository on 22 November 2026 \cite{Bh}, a month before version 1.0 of this paper, which did not know it. We give a separate proof. For even $m$ the estimates of 2008 had no explicit constants. We give a partition argument that settles all $m\equiv2$ mod $4$ and
+a circle-method bound with explicit constants for $m\equiv0$ mod $4$; for odd $m$ we restate the argument of 2008 as a count of lattice points. The remaining finite ranges are
 computer calculations in exact integers, each done by two programs. We also determine the $m$ for which a weaker condition, on fewer coefficients, can be satisfied:
 the nine values and $12$, $19$, $31$, $41$. The theorem is about elliptic genera. It does not decide whether extremal theories exist.
 \end{abstract}
@@ -64,7 +64,9 @@ write: ``Although we do not have a rigorous proof, we strongly believe this list
 Later papers quote the list as a fact, with reference to~\cite{GGKMO}: Ferrari and Harrison~\cite[Section 1]{FH} and Benjamin, Kachru, Ono and Rolen~\cite[Section 4]{BKOR}. Other papers state the non-existence
 for sufficiently large $m$, for example~\cite{BDFK,BDFMP}. The extremal Jacobi forms of umbral moonshine~\cite{CDH} are defined by a different condition, on $N=4$ characters, and are classified there.
 
-\paragraph{What is new.} We treat even $m$ with explicit constants. This is the step that was missing, and with it we obtain the first complete written proof of the list that we have found. For $m\equiv2$ mod $4$ the
+\paragraph{An earlier proof.} The README of the public repository \cite{Bh} of D.~Bhattacharjee says since 22 November 2026: ``Part IV proves that one exists exactly for $m$ in \{1, 2, 3, 4, 5, 7, 8, 11, 13\}, and is then unique.'' The programs and logs are there, and the README describes the proof: one condition for each residue of $m$ modulo $4$, exact series up to $m=40000$, and an explicit circle method beyond. We have read this description; we have not found the text of the proof and have not checked it. Version 1.0 of this paper called our proof the first complete written one that we had found. That sentence was wrong.
+
+\paragraph{What this paper contains.} A separate proof, found without knowledge of \cite{Bh}. We treat even $m$ with explicit constants. For $m\equiv2$ mod $4$ the
 argument counts partitions, holds for every $m$ and needs no computer. For $m\equiv0$ mod $4$ the bound starts at $m=2000$. Among these $m$, the value $m=12$ also passes the scalar condition and must be excluded by the linear system.
 Theorem~\ref{weak} is a by-product.
 
@@ -259,6 +261,7 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \begin{thebibliography}{9}\itemsep2pt
 \bibitem{BDFK} N.~Benjamin, E.~Dyer, A.~L.~Fitzpatrick, S.~Kachru, An extremal $N=2$ superconformal field theory, arXiv:1507.00004.
 \bibitem{BDFMP} N.~Benjamin, E.~Dyer, A.~L.~Fitzpatrick, A.~Maloney, E.~Perlmutter, Small black holes and near-extremal CFTs, arXiv:1603.08524.
+\bibitem{Bh} D.~Bhattacharjee, Extremal black hole counts, code and computation logs, Part IV: Extremal $N=2$ elliptic genera, public repository, 22 November 2026, \texttt{github.com/anaxia-research/extremal-black-hole-counts}; see also the combined paper of D.~Bhattacharjee and C.~Demetriades named there (7 December 2026).
 \bibitem{BKOR} N.~Benjamin, S.~Kachru, K.~Ono, L.~Rolen, Black holes and class groups, arXiv:1807.00797.
 \bibitem{CDH} M.~C.~N.~Cheng, J.~F.~R.~Duncan, J.~A.~Harvey, Umbral moonshine, arXiv:1204.2779.
 \bibitem{EZ} M.~Eichler, D.~Zagier, The theory of Jacobi forms, Progress in Mathematics 55, Birkh\"auser, 1985.

@@ -1,6 +1,6 @@
 # The list of extremal N=(2,2) elliptic genera is complete
 
-**Arhan Canli** (Quantavane). Preprint, 22 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 An extremal N=(2,2) theory of central charge c = 6m is a candidate dual of pure N=(2,2) supergravity in three-dimensional anti-de Sitter space. Its elliptic genus
 is a weak Jacobi form of weight 0 and index m whose polar part is that of the vacuum.
@@ -10,8 +10,9 @@ is a weak Jacobi form of weight 0 and index m whose polar part is that of the va
 **What was known.** Gaberdiel, Gukov, Keller, Moore and Ooguri ([arXiv 0805.4216](https://arxiv.org/abs/0805.4216), 2008) found the nine forms, proved that only finitely many m are possible, settled the odd
 case almost completely, and wrote that they strongly believed the list to be complete but had no rigorous proof.
 
-**What is new.** The even case with explicit constants: a partition argument for m = 2 mod 4, and a circle-method bound for m = 0 mod 4. This gives the first complete written proof of the list that we have
-found. If you know an earlier one, please open an issue and it will be credited.
+**An earlier proof.** D. Bhattacharjee stated this theorem as proved, with programs and logs, in the public repository [extremal-black-hole-counts](https://github.com/anaxia-research/extremal-black-hole-counts) (Part IV, 22 November 2026), a month before version 1.0 of this paper. We did not know it, and version 1.0 wrongly called ours the first complete written proof that we had found. We have read the description there and not checked the proof.
+
+**What this paper contains.** A separate proof. For even m it has explicit constants: a partition argument for m = 2 mod 4, and a circle-method bound for m = 0 mod 4. If you know other earlier work, please open an issue and it will be credited.
 
 **What it does not say.** The theorem is about elliptic genera. It does not decide whether extremal theories exist, and a theory whose elliptic genus vanishes is not constrained.
 
